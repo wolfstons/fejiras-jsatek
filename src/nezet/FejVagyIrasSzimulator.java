@@ -1,6 +1,7 @@
 package nezet;
 
 import java.util.Random;
+import javax.swing.JCheckBox;
 import javax.swing.JSpinner;
 
 public class FejVagyIrasSzimulator extends javax.swing.JFrame {
@@ -19,7 +20,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
         pnlBeallitas = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         numDobasokSzama = new javax.swing.JSpinner();
-        chbUtolso = new javax.swing.JCheckBox();
+        chbHozzafuz = new javax.swing.JCheckBox();
         rdbSzokoz = new javax.swing.JRadioButton();
         rdbVesszo = new javax.swing.JRadioButton();
         pnlMegjelenit = new javax.swing.JPanel();
@@ -38,8 +39,8 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
 
         numDobasokSzama.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
 
-        chbUtolso.setSelected(true);
-        chbUtolso.setText("Újat hozzáfűzi");
+        chbHozzafuz.setSelected(true);
+        chbHozzafuz.setText("Újat hozzáfűzi");
 
         buttonGroup1.add(rdbSzokoz);
         rdbSzokoz.setSelected(true);
@@ -56,7 +57,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(pnlBeallitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlBeallitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(chbUtolso, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(chbHozzafuz, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(pnlBeallitasLayout.createSequentialGroup()
                             .addComponent(jLabel1)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -73,7 +74,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
                     .addComponent(jLabel1)
                     .addComponent(numDobasokSzama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(chbUtolso)
+                .addComponent(chbHozzafuz)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(rdbSzokoz)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -149,6 +150,9 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
         String erme = "F" ;
         int ism = 1;
         int dobasokSzama = (int)numDobasokSzama.getValue();
+        if(!chbHozzafuz.isSelected()){
+            txaMegjelenit.setText("");
+        }
         while(ism <= dobasokSzama){
             /* dobás */
             boolean dobas = rnd.nextBoolean();
@@ -161,8 +165,10 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
             txaMegjelenit.setText(korabbi + dobas + ": " + erme);
             
             /* ciklus kilépő feltételének beállítása */
-            ism = ism + 1;
+            ism = ism + 1; 
         }
+        
+            
     }//GEN-LAST:event_btnInditActionPerformed
 
     public static void main(String args[]) {
@@ -200,7 +206,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnIndit;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JCheckBox chbUtolso;
+    private javax.swing.JCheckBox chbHozzafuz;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSpinner numDobasokSzama;
@@ -210,4 +216,8 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
     private javax.swing.JRadioButton rdbVesszo;
     private javax.swing.JTextArea txaMegjelenit;
     // End of variables declaration//GEN-END:variables
+
+    private boolean getFocusTraversalKeysEnabled(JCheckBox chbUtolso) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
