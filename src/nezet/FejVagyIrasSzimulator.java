@@ -1,6 +1,7 @@
 package nezet;
 
 import java.util.Random;
+import javax.swing.JSpinner;
 
 public class FejVagyIrasSzimulator extends javax.swing.JFrame {
 
@@ -144,19 +145,16 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnInditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInditActionPerformed
-        String erme;
+        String erme = "F" ;
         int ism = 1;
-        while(ism <= 3){
+        int dobasokSzama = (int)numDobasokSzama.getValue();
+        while(ism <= dobasokSzama){
             /* dobás */
-            double dobas = rnd.nextDouble();//[0;1[
-            
+            boolean dobas = rnd.nextBoolean();
             /* ellenőrzés */
-            if(dobas <= 0.5){
+            if(dobas){
                 erme = "I";
-            }else{
-                erme = "F";
             }
-            
             /* korábbi és aktuális kimenet */
             String korabbi = txaMegjelenit.getText() + "\n";
             txaMegjelenit.setText(korabbi + dobas + ": " + erme);
