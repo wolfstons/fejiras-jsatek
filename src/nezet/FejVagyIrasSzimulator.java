@@ -40,7 +40,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
         TxtEredmeny = new javax.swing.JTextArea();
         jScrollPane3 = new javax.swing.JScrollPane();
         TxtGepvalasza = new javax.swing.JTextArea();
-        BtnIndit = new javax.swing.JButton();
+        BtnStart = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Fej vagy Írás?");
@@ -174,7 +174,12 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
         TxtGepvalasza.setRows(5);
         jScrollPane3.setViewportView(TxtGepvalasza);
 
-        BtnIndit.setText("Indit");
+        BtnStart.setText("start");
+        BtnStart.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnStartActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -207,7 +212,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(BtnIndit)))))
+                                .addComponent(BtnStart)))))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -228,7 +233,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(BtnIndit)
+                .addComponent(BtnStart)
                 .addContainerGap(7, Short.MAX_VALUE))
         );
 
@@ -274,6 +279,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
             /* korábbi és aktuális kimenet */
             String korabbi = txaMegjelenit.getText() + "\n";
             txaMegjelenit.setText(korabbi + dobas + ": " + erme);
+            TxtGepvalasza.setText(erme);
 
             /* ciklus kilépő feltételének beállítása */
             ism = ism + 1;
@@ -281,6 +287,24 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnInditActionPerformed
 
+    private void BtnStartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnStartActionPerformed
+        boolean dobas =rnd.nextBoolean();
+        boolean fejVálasztás = RbbFej.isSelected();
+        if (dobas){
+        TxtGepvalasza.setText("Írás");
+        }else{
+            TxtGepvalasza.setText("Fej");
+        }
+        if(fejVálasztás == dobas){
+            TxtEredmeny.setText("Sajnálom, Vesztettél");
+        }
+        else{
+        TxtEredmeny.setText("Gratulálok! Nyertél");
+        }
+        
+    }//GEN-LAST:event_BtnStartActionPerformed
+
+      
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -314,7 +338,7 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton BtnIndit;
+    private javax.swing.JButton BtnStart;
     private javax.swing.JLabel LblEredmeny;
     private javax.swing.JLabel LblGepvalasz;
     private javax.swing.JLabel LblJatsz;

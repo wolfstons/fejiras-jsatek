@@ -287,7 +287,7 @@
                                   <Component id="jScrollPane2" alignment="0" pref="0" max="32767" attributes="0"/>
                                   <Group type="102" alignment="1" attributes="0">
                                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                                      <Component id="BtnIndit" min="-2" max="-2" attributes="0"/>
+                                      <Component id="BtnStart" min="-2" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -315,7 +315,7 @@
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="jScrollPane2" min="-2" pref="75" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="BtnIndit" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnStart" min="-2" max="-2" attributes="0"/>
                       <EmptySpace pref="7" max="32767" attributes="0"/>
                   </Group>
               </Group>
@@ -387,10 +387,13 @@
                 </Component>
               </SubComponents>
             </Container>
-            <Component class="javax.swing.JButton" name="BtnIndit">
+            <Component class="javax.swing.JButton" name="BtnStart">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Indit"/>
+                <Property name="text" type="java.lang.String" value="start"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnStartActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
