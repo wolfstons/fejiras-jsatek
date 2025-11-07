@@ -166,12 +166,20 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
 
         LblEredmeny.setText("Eredmény!");
 
+        jScrollPane2.setHorizontalScrollBar(null);
+
+        TxtEredmeny.setEditable(false);
         TxtEredmeny.setColumns(20);
-        TxtEredmeny.setRows(5);
+        TxtEredmeny.setRows(3);
+        TxtEredmeny.setAutoscrolls(false);
         jScrollPane2.setViewportView(TxtEredmeny);
 
+        jScrollPane3.setHorizontalScrollBar(null);
+
+        TxtGepvalasza.setEditable(false);
         TxtGepvalasza.setColumns(20);
-        TxtGepvalasza.setRows(5);
+        TxtGepvalasza.setRows(3);
+        TxtGepvalasza.setAutoscrolls(false);
         jScrollPane3.setViewportView(TxtGepvalasza);
 
         BtnStart.setText("start");
