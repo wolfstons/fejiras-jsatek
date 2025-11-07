@@ -38,7 +38,8 @@ public class FejVagyIrasSzimulator extends javax.swing.JFrame {
 
         numDobasokSzama.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
 
-        chbUtolso.setText("Csak az utolsót mutatja");
+        chbUtolso.setSelected(true);
+        chbUtolso.setText("Újat hozzáfűzi");
 
         buttonGroup1.add(rdbSzokoz);
         rdbSzokoz.setSelected(true);
